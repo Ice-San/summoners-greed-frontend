@@ -1,11 +1,7 @@
-import { House, Search, User, Shield, LogOut, Feather } from 'lucide-react';
-import { useRef } from "react";
-
-import { Comment } from './elements/Comment';
+import { House, Search, User, Shield, LogOut } from 'lucide-react';
+import { Comment } from './components/Comment';
 
 export const PostPage = () => {
-    const textareaRef = useRef<HTMLTextAreaElement>(null);
-
     return (
         <main className="bg-[#120e16] text-white flex min-h-screen">
             <div className="hidden sm:flex flex-col justify-between p-4 w-64 h-screen shrink-0">
@@ -28,15 +24,14 @@ export const PostPage = () => {
             </div>
 
             <div className="flex-1 w-full max-w-2xl border-x border-[#1d1826] pb-24 sm:pb-0">
-                <div className="bg-black font-bold text-lg flex justify-center items-center h-[55px]">For you</div>
+                <div className="bg-black font-bold text-lg cursor-default flex justify-center items-center h-[55px]">For you</div>
 
                 <div className="p-4 border-b border-[#1d1826] flex gap-4">
                     <div className="bg-[#1d1826] rounded-full flex justify-center items-center shrink-0 text-[#ffc107] font-bold w-10 h-10">
                         E
                     </div>
                     <div className="flex-1 flex flex-col gap-3">
-                        <textarea 
-                            ref={textareaRef}
+                        <textarea
                             name="post-content"
                             placeholder="What is happening?!"
                             rows={3}
@@ -58,20 +53,12 @@ export const PostPage = () => {
 
             {/* Elements for Mobile version */}
 
-            {/* -------------------------------------------------------------------------------- */}
-
-            <button onClick={() => textareaRef.current?.focus()} className="sm:hidden fixed bottom-20 right-4 h-14 w-14 rounded-full bg-[#ffc107] text-[#120e16] shadow-lg flex justify-center items-center cursor-pointer hover:bg-[#ffc107]/90 active:scale-95 transition-transform">
-                <Feather size={24}/>
-            </button>
-
             <nav className="sm:hidden fixed bottom-0 inset-x-0 h-16 bg-[#120e16]/95 backdrop-blur border-t border-[#1d1826] flex justify-around items-center px-2">
                 <a href=""><House size={24} color="#ffc107"/></a>
                 <a href=""><Search size={24} color="#a0a0b0"/></a>
                 <a href=""><User size={24} color="#a0a0b0"/></a>
                 <a href=""><Shield size={24} color="#a0a0b0"/></a>
             </nav>
-
-            {/* -------------------------------------------------------------------------------- */}
         </main>
     );
 }
